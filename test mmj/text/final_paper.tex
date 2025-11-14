@@ -1,0 +1,184 @@
+\documentclass[lettersize,journal]{IEEEtran}
+\usepackage{amsmath,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{array}
+\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{url}
+\usepackage{verbatim}
+\usepackage{graphicx}
+\usepackage{cite}
+\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
+% updated with editorial comments 8/9/2021
+
+\begin{document}
+
+\title{An LLM-Powered Intelligent Teaching Assistant for Programming Education}
+
+\author{Jue mingzi}
+
+% The paper headers
+\markboth{Journal of \LaTeX\ Class Files,~Vol.~14, No.~8, August~2021}%
+{Shell \MakeLowercase{\textit{et al.}}: A Sample Article Using IEEEtran.cls for IEEE Journals}
+
+\IEEEpubid{0000--0000/00\$00.00~\copyright~2021 IEEE}
+% Remember, if you use this you must call \IEEEpubidadjcol in the second
+% column for its text to clear the IEEEpubid mark.
+
+\maketitle
+
+\begin{abstract}
+This paper solves the main problems existing in programming courses in higher education. These problems include a particularly large amount of grading tasks, untimely feedback, and the lack of personalized services, etc. This paper designs and implements an intelligent teaching assistant system driven by a large language model. This system optimizes teaching management and learning experience by means of artificial intelligence. This system adopts a relatively robust three-tier architecture. In this architecture, the MySQL database is used for data storage. The business processing layer based on Python flask integrates llm in the form of asynchronous task queues. The purpose of doing this is to achieve high concurrency, as well as the interface display layer driven by HTML5 and css3. It also plays a very crucial role in the entire system. Its core intelligent solutions are comprehensive. A Dify workflow-driven intelligent review and three-round Q&A mechanism utilizes Deepseek-chat for question generation and evaluation, combined with Deepseek-coder for code analysis, enabling precise grading and simulated interaction via a model-specific calling strategy. Furthermore, a customized AI dialogue flow and professional knowledge base, implemented via Dify, tailors the LLM into a specialized teaching assistant using prompt engineering and a knowledge base for precise guidance. Asynchronous batch processing optimizes system performance and reduces API call costs. Additionally, a teaching data analysis module visualizes student learning, aiding informed teaching decisions. Functional tests have confirmed that the operation of this module is relatively stable. The consistency degree between the results obtained from intelligent review and manual scoring is relatively high. Artificial intelligence question answering can also enhance the depth of evaluation. Although in terms of artificial intelligence and personalized feedback, this system still has certain limitations. However, this study still shows that this system has great potential in programming education and also gives a rough description of the future optimization direction.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Artificial Intelligence, Large Language Models, Smart Education, Python
+\end{IEEEkeywords}
+
+\section{第一章 Introduction}
+\IEEEPARstart{W}{ith} the rapid advancement of artificial intelligence technology, the field of education is undergoing a significant transformation. University programming courses play a crucial role in cultivating students' computational thinking and engineering practical abilities. However, instructors have long faced numerous challenges, such as heavy grading workloads, insufficiently timely feedback, and difficulties in effectively implementing personalized teaching. The traditional teaching model not only consumes substantial teacher energy but also struggles to fully accommodate students' diverse and individualized learning needs. 如表1
+
+X1
+X2
+X3
+Y1
+Y2
+Y3
+Y4
+Y5
+Y6
+Y7
+Y8
+Y9
+
+In recent years, the emergence of large language models has opened up new possibilities for intelligent teaching. Compared to the traditional teaching model, which often features teacher-led theoretical instruction with limited student initiative and interaction [1], the introduction of large language models enables systems to automatically generate high-quality lesson plans, exercises, and courseware, significantly reducing the preparation burden on teachers. Meanwhile, automated grading capabilities can provide students with immediate and detailed feedback, helping them promptly identify issues and improve their learning methods, thereby effectively enhancing learning efficiency. This complementary "human-machine collaboration" represents an ideal state for AI-enabled education, aiming to cultivate students' self-learning abilities, learning interest, deep learning and thinking skills, as well as the ability to pose and solve problems—with particular emphasis on fostering meaningful questioning skills [2].
+
+Against this backdrop, we focus on exploring how to leverage artificial intelligence to advance programming learning, achieve the goal of personalized education, and enhance practical educational outcomes. This can provide both educators and learners with novel ways of thinking and innovative learning experiences. Thus, within this context, the significance emerges: the development of an intelligent teaching assistant system for programming courses can promote the equitable distribution of educational resources while adding new momentum for the innovation and upgrading of teaching models. It plays a critical role in driving the digital transformation of higher education.
+
+\subsection{Research Background and Significance}
+
+\subsection{Research Status at Home and Abroad}
+
+\subsubsection{Automated Assessment of Code Submissions}
+Automated code review technology is a critical research direction in the field of intelligent education. Early code review methods were broadly divided into two categories: dynamic testing based on test cases and static analysis based on intermediate program representations. In recent years, with the continuous development of machine learning and deep learning, an increasing number of systems have begun to adopt model-driven review methods. For instance, the domestic platform "CodeUp" combines self-developed technology with large models to achieve automated grading of programming assignments and personalized tutoring. Internationally, institutions such as the American Magic School have integrated various AI tools to build an intelligent education ecosystem covering all academic stages. Although existing systems have made some progress in assignment grading and Q&A support, most still focus more on the "learning" aspect, lacking in-depth intelligent support for the "teaching" process. Moreover, their functional modules tend to be relatively fragmented, making it difficult to form a closed loop for the entire teaching cycle.
+
+\subsubsection{Applications of Large Educational Models}
+\subsubsection{1.1.2 Applications of Large Educational Models}
+The application of large language models in the educational field is becoming increasingly widespread. Currently, many universities and educational platforms, both domestically and internationally, have extensively integrated these models into various scenarios such as lesson plan generation, intelligent Q&A, and learning path recommendation. For instance, Beijing University of Posts and Telecommunications' "CodeUp" platform and East China Normal University's "Metasequoia Online" have achieved remarkable results in programming education and the development of digital learning communities, respectively [3]. A common feature of these online learning platforms is their in-depth exploration of personalized and intelligent learning paths, utilizing big data analytics to tailor learning plans for each student, thereby facilitating precise mastery of knowledge and skills [4]. AI in education supports equitable, inclusive, and lifelong learning through customizable and tailored learning experiences, equipping learners with the knowledge, skills, and mindset needed to address professional and societal challenges using AI, while also improving daily practices [5].
+
+Internationally, AI-driven educational platforms continuously promote the dynamic updating of teaching content and the optimization of learning experiences by incorporating technologies such as knowledge graphs and personalized recommendations. For example, Joseph J. Trout utilized ChatGPT to learn Python for writing effective code to analyze physical problems [6]. Stanford University's "SIGHT" model can deeply analyze students' learning patterns, emotional responses, and conduct effective assessments [7][8]. However, current research on AI literacy, both domestically and internationally, remains in its early stages, with most studies focusing on the conceptual analysis of AI literacy and the development of evaluation standards, leaving room for further exploration [9].
+
+Although many explorations have achieved phased results, and some universities are experimenting with the integration of AI technology into teaching and management, many institutions still remain in a观望阶段 (wait-and-see phase) [10]. Concerns persist in some schools regarding learning dependency on generative AI in teaching and the potential for fraudulent academic outcomes [11]. Overall, existing research largely concentrates on specific teaching segments rather than systematically reshaping the entire teaching process. How to deeply integrate large language models into all stages—instructional design, teaching implementation, and learning assessment—to build a truly intelligent, closed-loop teaching assistance system remains a critical issue that urgently needs addressing. 如图1
+
+[图1]
+
+\subsection{Main Research Content}
+This paper focuses on the "Intelligent Teaching Assistant System for Programming Courses Based on Large Language Models" and primarily investigates the following aspects:
+
+First, the design and implementation of an intelligent teaching assistant system for programming courses. This system, built upon large language models, integrates multiple functions including assignment management, automated code grading, lesson plan generation, and teaching data analysis. The system adopts a layered architecture and modular design to enhance overall scalability and facilitate maintenance.
+
+Second, the exploration of a hybrid grading mechanism. This approach combines large language models with rule-based engines to automatically evaluate student code from multiple dimensions and provide targeted feedback.
+
+Third, the construction of an asynchronous batch processing service. This component enhances the system's processing capacity in high-concurrency scenarios, effectively reducing API call latency and lowering operational costs.
+
+Fourth, the development of a teaching data analysis module. This module can visually present both overall class performance and individual student learning situations, assisting teachers in making more precise instructional decisions.
+
+\subsection{Chapter Summary}
+This chapter has introduced the research background and significance of the topic, reviewed the current state of research in automated code review and the application of large language models in education both domestically and internationally, and outlined the main research content of this paper. With the continuous development of intelligent education, intelligent teaching assistant systems based on large language models are expected to bring new teaching experiences and management models to university programming courses. In the following chapters, this paper will elaborate in detail on the system design approach, core implementation process, and practical application outcomes.
+
+\section{DIERZHANG}
+
+\subsection{2.1 i dont want xie this}
+I dont konw
+
+\subsubsection{2.1.1 test}
+it is
+
+Test
+
+\section*{References Section}
+You can use a bibliography generated by BibTeX as a .bbl file.
+ BibTeX documentation can be easily obtained at:
+ http://mirror.ctan.org/biblio/bibtex/contrib/doc/
+ The IEEEtran BibTeX style support page is:
+ http://www.michaelshell.org/tex/ieeetran/bibtex/
+ 
+ % argument is your BibTeX string definitions and bibliography database(s)
+%\bibliography{IEEEabrv,../bib/paper}
+%
+\section*{Simple References}
+You can manually copy in the resultant .bbl file and set second argument of $\backslash${\tt{begin}} to the number of references
+ (used to reserve space for the reference number labels box).
+
+\begin{thebibliography}{1}
+\bibliographystyle{IEEEtran}
+
+\bibitem{ref1}
+嵩天，黄天羽，礼欣.Python语言：程序设计课程教学改革的理想选择[J].中国大学教学，2016(2):42-47.
+
+\bibitem{ref2}
+黄廷祝. 人工智能时代教学形态的主动变革[J/OL]. 中国大学教学, 2025(Z1):85~91.
+
+\bibitem{ref3}
+刘增辉. 华东师范大学:以AI技术提升全民数字素养[J/OL]. 在线学习, 2024(08): 42.
+
+\bibitem{ref4}
+张语家.基于人工智能技术的师范生教学模拟平台设计研究[J].河南财政金融学院学报（哲学社会科学版本,2024,43(06):65-70.DOI:10.13892/j.jssn.2097-4035.2024.06.013.
+
+\bibitem{ref5}
+KONGS C,KORTES M,BURTONS,et al.Artificial Intelligence(AI) literacy-An argument for AI literacy in education[J].Innovations in education and teaching international,2024:1-7.
+
+\bibitem{ref6}
+TROUT J J,WINTERBOTTOM L.Artificial intelligence and undergraduate physics education[J].Physics Education,2025,60:015024.
+
+\bibitem{ref7}
+WANG R E,WIRAWARN P,GOODMAN N,et al.Sight:A large annotated dataset on student insights gathered from higher education transcripts[EB/OL].(2023-06-15). https://arxiv.org/abs/2306.09343.Hjelle, Geir Arne. "Coupling and Cohesion in Python: Understanding Modularity." Real Python, 2 July 2020.
+
+\bibitem{ref8}
+殷文轩.生成式人工智能赋能大学教学的作用机制与推进路径——基于斯坦福大学的案例分析[J].教育探索,2025,(04):33-39.
+
+\bibitem{ref9}
+刘琼,刘星,刘桂锋."人工智能+高等教育"应用场景下的AI素养框架研究[J].农业图书情报学报,2024,36(08):43-55.DOI:10.13998/j.cnki.issn1002-1248.24-0472.
+
+\bibitem{ref10}
+刘凯.生成式AI工具在大学生学习模式创新中的应用研究[J].大学教育,2025,(03):70-74+101.
+
+\bibitem{ref11}
+李艳，许洁，贾程媛，等.大学生生成式人工智能应用现状与思考：基于浙江大学的调查[J].开放教育研究，2024,30(1):89-98.
+
+\end{thebibliography}
+
+
+\newpage
+
+\section*{Biography Section}
+If you have an EPS/PDF photo (graphicx package needed), extra braces are
+ needed around the contents of the optional argument to biography to prevent
+ the LaTeX parser from getting confused when it sees the complicated
+ $\backslash${\tt{includegraphics}} command within an optional argument. (You can create
+ your own custom macro containing the $\backslash${\tt{includegraphics}} command to make things
+ simpler here.)
+ 
+\vspace{11pt}
+
+\bf{If you include a photo:}\vspace{-33pt}
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{fig1}}]{Michael Shell}
+Use $\backslash${\tt{begin\{IEEEbiography\}}} and then for the 1st argument use $\backslash${\tt{includegraphics}} to declare and link the author photo.
+Use the author name as the 3rd argument followed by the biography text.
+\end{IEEEbiography}
+
+\vspace{11pt}
+
+\bf{If you will not include a photo:}\vspace{-33pt}
+\begin{IEEEbiographynophoto}{John Doe}
+Use $\backslash${\tt{begin\{IEEEbiographynophoto\}}} and the author name as the argument followed by the biography text.
+\end{IEEEbiographynophoto}
+
+
+
+
+\vfill
+
+\end{document}
